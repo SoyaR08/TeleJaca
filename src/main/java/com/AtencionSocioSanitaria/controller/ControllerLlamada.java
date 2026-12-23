@@ -3,7 +3,6 @@ package com.AtencionSocioSanitaria.controller;
 import java.time.Instant;
 import java.util.Date;
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -11,23 +10,21 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.AtencionSocioSanitaria.model.Empleado;
 import com.AtencionSocioSanitaria.model.Llamada;
-
 import com.AtencionSocioSanitaria.model.LlamadaId;
 import com.AtencionSocioSanitaria.model.Tipos_llamada;
 import com.AtencionSocioSanitaria.model.Usuario;
-import com.AtencionSocioSanitaria.repository.EmpleadoRepository;
-import com.AtencionSocioSanitaria.repository.TiposLlamadaRepository;
-
 import com.AtencionSocioSanitaria.services.EmpleadoServices;
 import com.AtencionSocioSanitaria.services.LlamadaServices;
 import com.AtencionSocioSanitaria.services.TiposLlamadaServices;
 import com.AtencionSocioSanitaria.services.UsuarioServices;
 
 @Controller
+@RequestMapping("/llamada")
 public class ControllerLlamada {
 	
 	@Autowired
@@ -39,8 +36,8 @@ public class ControllerLlamada {
 	UsuarioServices usuarioservices;
 	@Autowired
 	TiposLlamadaServices tpl;
-	@GetMapping("/llamada")
 	
+	@GetMapping
 	public String listar(Model model, @RequestParam Integer id) {
 		List<Llamada> listllamada = llamadaServices.getLlamadas();
 
@@ -48,7 +45,7 @@ public class ControllerLlamada {
 		return "listCalls";
 		
 	}
-	@GetMapping("/llamada/edit")
+	@GetMapping("/edit")
 	public String editLlamadaGet(Model model,
 	                             @RequestParam(required = false) Integer callId,
 	                             @RequestParam(required = false) Integer userId,
@@ -87,7 +84,7 @@ public class ControllerLlamada {
 
 	
 
-	@PostMapping("/llamada/edit")
+	@PostMapping("/edit")
 	public String aditLlamadaPost(Model model,
 	      @RequestParam(required = false) Integer callId,
 	      @RequestParam(required = false) Integer userId,
@@ -120,7 +117,7 @@ public class ControllerLlamada {
 
 	
 	
-	@GetMapping("/llamada/add")
+	@GetMapping("/add")
 	public String addLlamadaGet(Model model) {
 	    try {
 	        // Aquí puedes agregar atributos que serán utilizados en la vista.
@@ -140,7 +137,7 @@ public class ControllerLlamada {
 	}
 	
 	
-	@PostMapping("/llamada/add")
+	@PostMapping("/add")
 	public String addLlamadaPost(Model model,
 	                              @RequestParam(required = false) Integer callId,
 	                              @RequestParam(required = false) Integer userId,
